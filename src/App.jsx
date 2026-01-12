@@ -8,6 +8,8 @@ import WhyMattersPage from "./pages/WhyMattersPage";
 import HowItWorksPage from "./pages/HowItWorksPage";
 import HowToUsePage from "./pages/HowToUsePage";
 import AccuracyPage from "./pages/AccuracyPage";
+import "./index.css";
+
 import "./App.css";
 
 function App() {
