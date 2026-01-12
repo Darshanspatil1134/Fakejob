@@ -2,19 +2,25 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FaShieldAlt, FaHome, FaSearch, FaQuestionCircle } from 'react-icons/fa';
 import Chatbot from '../components/Chatbot';
+import Footer from "../components/Footer";
 
 const MainLayout = ({ children }) => {
   const location = useLocation();
   const [showChat, setShowChat] = useState(false);
 
   return (
-    <div className="app-container">
-      {/* Navbar - Sticky & Glassmorphism */}
+    <div
+      className="app-container"
+      style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}
+    >
+      {/* Navbar */}
       <nav className="navbar">
         <div className="logo-container">
           <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <FaShieldAlt className="logo-icon" />
-            <span>FakeJob<span style={{ color: 'var(--accent-neon)' }}>Shield</span></span>
+            <span>
+              FakeJob<span style={{ color: 'var(--accent-neon)' }}>Shield</span>
+            </span>
           </Link>
         </div>
 
@@ -22,18 +28,23 @@ const MainLayout = ({ children }) => {
           <Link to="/" className={`nav-item ${location.pathname === '/' ? 'active' : ''}`}>
             <FaHome style={{ marginRight: '5px' }} /> Home
           </Link>
+
           <Link to="/how-to-use" className={`nav-item ${location.pathname === '/how-to-use' ? 'active' : ''}`}>
             How to Use
           </Link>
+
           <Link to="/why-matters" className={`nav-item ${location.pathname === '/why-matters' ? 'active' : ''}`}>
             Why this Matters
           </Link>
+
           <Link to="/analyze" className={`nav-item ${location.pathname === '/analyze' ? 'active' : ''}`}>
             <FaSearch style={{ marginRight: '5px' }} /> Analyze
           </Link>
+
           <Link to="/how-it-works" className={`nav-item ${location.pathname === '/how-it-works' ? 'active' : ''}`}>
             How it Works
           </Link>
+
           <Link to="/accuracy" className={`nav-item ${location.pathname === '/accuracy' ? 'active' : ''}`}>
             Accuracy
           </Link>
@@ -64,14 +75,15 @@ const MainLayout = ({ children }) => {
       </nav>
 
       {/* Main Content */}
-      <main>
+      <main style={{ flex: 1 }}>
         {children}
       </main>
 
       {/* Chatbot Overlay */}
       <Chatbot isOpen={showChat} onClose={() => setShowChat(false)} />
 
-      {/* Footer is omitted for simplicity or can be added structurally similar to Navbar */}
+      {/* Footer */}
+      <Footer />
     </div>
   );
 };

@@ -36,7 +36,7 @@ export default function Chatbot({ isOpen, onClose }) {
 
                 // Open Email Client immediately
                 const subject = encodeURIComponent("Support Request: Fake Job Project");
-                window.location.href = `mailto:patilritesh998@gmail.com?subject=${subject}`;
+                window.location.href = `mailto:crestteam123@gmail.com?subject=${subject}`;
             }, 500);
         } else if (option.nextMenu) {
             // Navigation to sub-menu
